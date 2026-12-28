@@ -1,96 +1,121 @@
 # 105 Game
-This project emulate the 105 Premium d'Oro 90's slot machine
 
-# RULES
+[![CI][ci-badge]][ci-workflow]
+[![License: MIT][license-badge]][license-file]
+[![Python 3.10+][python-badge]][python-org]
 
- - The target of this game is to obtain 21 on each slot
+Terminal User Interface (TUI) emulation of the classic 90s **105 Premium d'Oro** arcade card slot machine, built with Python and Textual.
 
- - Draw a card
- - Add the card to a slot content.
- - If the total of the slot is greater than *21* you lose the game
- - If the card drawn is "A" it's value is *1* if the value in the slot
-   is lower that 11 otherwise its value is *11*. The slot start to flash 
-   (if wasn't flashing before)
- - If in a slot you add more than 5 cards its value goes to *21* (but its 
-   inner value is the one you reached by adding the cards so you can continue
-   to add cards until you reach 21)
- - ...
+## Game Rules
 
-## Python Environment
-### Linux
-#### To create the python envirnoment:
+* **Objective:** Reach a total score between **100** and **105** across the 5 card slots (ideally **21** on every slot).
+* **Gameplay:**
+  1. Press **START** to draw a card from a standard 52-card deck (`2–10`, `J`, `Q`, `K` worth `10`, and `A` worth `11` or `1`).
+  2. Click one of the 5 slots to place the drawn card.
+  3. If any slot exceeds **21**, the game ends in a **BOOM!** (loss).
+* **Aces & Flashing Slots:**
+  * Placing an Ace (`A`) into a slot with a value below `11` adds **11** and sets the slot to **flashing** (`*`), meaning the Ace can automatically downgrade to **1** if a subsequent card would otherwise push the slot over `21`.
+  * Otherwise, an Ace counts as **1**.
+* **5-Card Bonus:**
+  * If a slot reaches **5 or more cards** with a real value `<= 21`, its displayed score becomes **21** while keeping its lower internal value so you can continue placing cards safely.
+* **Payouts & Cash Out:**
+  * **100–103 points:** `1` point payout (`CASH` button becomes active).
+  * **104 points:** `8` points payout (`CASH` button becomes active).
+  * **105 points:** `10` points payout (automatic jackpot win).
+
+## Installation
+
+### Prerequisites
+
+* Python **3.10** or higher
+* `pip` and `venv`
+
+### Local Setup
+
 ```bash
-$ source create_python_venv_linux.sh
+git clone --recurse-submodules https://github.com/willygroup/105_game.git
+cd 105_game
+
+python -m venv .venv
+# Linux / macOS:
+source .venv/bin/activate
+# Windows (PowerShell):
+.\.venv\Scripts\Activate.ps1
+
+pip install --upgrade pip
+pip install -e ".[dev]"
 ```
 
-#### To activate the python environment
+## Usage
+
+Run the game via the installed console script or as a Python module:
+
 ```bash
-$ source .linux_env/bin/activate
+105-game
+# or
+python -m game_105
 ```
 
-#### To deactivate the python environment
+### CLI Options
+
+| Flag | Description |
+| :--- | :--- |
+| `--debug` | Display internal slot values (`real_value`) and card counts (`n_cards`) below each slot. |
+| `--no-sound` | Disable MP3 sound effects. |
+| `--lang <locale>` | Override interface language (e.g., `it_IT`, `en_US`). |
+| `--version` | Show the package version and exit. |
+
+### Configuration (`files/config.json`)
+
+Default runtime settings are stored in `files/config.json`:
+
+```json
+{
+  "language": "auto",
+  "sound_enabled": true,
+  "debug_mode": false
+}
+```
+
+## API Reference
+
+* `game_105.card_slot.CardSlot`: Manages single-slot state (`shown_value`, `real_value`, `n_cards`, `flashing`, `busted`) and card addition rules.
+* `game_105.game_model.GameModel`: Manages the 5 `CardSlot` instances, deck drawing, total calculation, bust prediction, and cash-out eligibility.
+* `game_105.game_controller.GameController`: Exposes game actions (`restart`, `draw_a_card`, `add_card_to_slot`, `get_winning_value`, `get_slot_values`) to the UI layer.
+* `game_105.paths.Paths`: Resolves runtime assets (`files/config.json`, `files/locale`, `files/sounds`, logs) across source installs and PyInstaller bundles.
+
+## Development & Quality Checks
+
+Install pre-commit and pre-push hooks:
+
 ```bash
-$ deactivate
+pre-commit install
 ```
 
-#### Run the program
-After the python env activation
+Run quality checks and tests manually:
+
 ```bash
-$ python main.py
+ruff format --check
+ruff check
+pylint src tests
+pyright
+python -m unittest discover -v -s tests -p "test_*.py"
 ```
 
-### Windows Powershell
-#### To create the python envirnoment:
-```shell
-$ .\create_python_venv_win.sh
+### Updating Translations
+
+```bash
+xgettext --from-code=UTF-8 -o files/locale/it_IT/LC_MESSAGES/messages.po \$(git ls-files 'src/*.py')
+msgfmt files/locale/it_IT/LC_MESSAGES/messages.po -o files/locale/it_IT/LC_MESSAGES/messages.mo
 ```
 
-#### To activate the python environment
-```shell
-$ .\activate_win_venv.ps1
-```
+## License
 
-#### To deactivate the python environment
-```shell
-$ deactivate
-```
+Distributed under the MIT License. See [LICENSE][license-file] for details.
 
-#### Run the program
-After the python env activation
-```shell
-$ python main.py
-```
-
-#### Create a Windows executable
-```shell
-$ .\create_exe.ps1
-```
-
-## Software Requirements
- - python 
- - pip python module
- - venv python module
-
-## Start the application with a different language in linux
- ```bash
- $ LANG=it_IT.UTF-8 python main.py
- $ LANG=en_US.UTF-8 python main.py 
- ```
-
-## Create .po translation file
- ```bash 
- $ xgettext main.py 
- ```
- This will create a `message.po` file in the root directory (if there are any message to translate).
-
- Rename this file in `main.po` and copy it in the language directory `files/locale/<LANG>/LC_MESSAGES`
-
-## Create .mo translation file from .po
- ```bash
- $ msgfmt files/locale/<LANG>/LC_MESSAGES/main.po -o files/locale/<LANG>/LC_MESSAGES/main.mo
- ```
-
- Example:
- ```bash
- $ msgfmt files/locale/it_IT/LC_MESSAGES/main.po -o files/locale/it_IT/LC_MESSAGES/main.mo
- ```
+[ci-badge]: https://github.com/willygroup/105_game/actions/workflows/ci.yml/badge.svg
+[ci-workflow]: https://github.com/willygroup/105_game/actions/workflows/ci.yml
+[license-badge]: https://img.shields.io/badge/License-MIT-yellow.svg
+[license-file]: LICENSE
+[python-badge]: https://img.shields.io/badge/python-3.10%2B-blue.svg
+[python-org]: https://www.python.org/downloads/
