@@ -113,8 +113,8 @@ msgfmt files/locale/it_IT/LC_MESSAGES/messages.po -o files/locale/it_IT/LC_MESSA
 
 Distributed under the MIT License. See [LICENSE][license-file] for details.
 
-[ci-badge]: https://github.com/willygroup/105_game/actions/workflows/ci.yml/badge.svg
-[ci-workflow]: https://github.com/willygroup/105_game/actions/workflows/ci.yml
+[ci-badge]: https://github.com/willygroup/105-game/actions/workflows/ci.yml/badge.svg
+[ci-workflow]: https://github.com/willygroup/105-game/actions/workflows/ci.yml
 [license-badge]: https://img.shields.io/badge/License-MIT-yellow.svg
 [license-file]: LICENSE
 [python-badge]: https://img.shields.io/badge/python-3.10%2B-blue.svg
