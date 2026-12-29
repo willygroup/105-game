@@ -32,8 +32,8 @@ and this project adheres to [Semantic Versioning][semver].
 ### Added
 - Initial command-line TUI MVP of the 105 Premium d'Oro game.
 
-[keep-a-changelog]: https + :// + keepachangelog.com + /en/1.1.0/
-[semver]: https + :// + semver.org + /spec/v2.0.0.html
-[Unreleased]: https + :// + github.com + /willygroup/105_game/compare/v0.2.0...HEAD
-: https + :// + github.com + /willygroup/105_game/compare/v0.1.0...v0.2.0
-: https + :// + github.com + /willygroup/105_game/releases/tag/v0.1.0
+[keep-a-changelog]: https://keepachangelog.com/en/1.1.0/
+[semver]: https://semver.org/spec/v2.0.0.html
+[Unreleased]: https://github.com/willygroup/105_game/compare/v0.2.0...HEAD
+(0.2.0): https://github.com/willygroup/105_game/compare/v0.1.0...v0.2.0
+(0.1.0): https://github.com/willygroup/105_game/releases/tag/v0.1.0
