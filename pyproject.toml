@@ -9,9 +9,7 @@ description = "Terminal emulation of the 90s 105 Premium d'Oro slot machine."
 readme = "README.md"
 license = { file = "LICENSE" }
 requires-python = ">=3.10"
-authors = [
-    { name = "Daniele Forti" },
-]
+authors = [{ name = "Daniele Forti" }]
 keywords = ["game", "tui", "textual", "slot-machine", "card-game"]
 classifiers = [
     "Development Status :: 4 - Beta",
@@ -36,6 +34,7 @@ dependencies = [
 [project.optional-dependencies]
 dev = [
     "pre-commit>=3.7.0",
+    "pyinstaller>=6.11.0",
     "pylint>=3.2.0",
     "pyright>=1.1.370",
     "ruff>=0.5.0",
@@ -73,7 +72,14 @@ max-line-length = 100
 
 [tool.pyright]
 include = ["src", "tests"]
-exclude = ["scripts", "**/__pycache__", ".venv", "venv", ".linux_env", ".win_env"]
+exclude = [
+    "scripts",
+    "**/__pycache__",
+    ".venv",
+    "venv",
+    ".linux_env",
+    ".win_env",
+]
 pythonVersion = "3.10"
 typeCheckingMode = "basic"
 extraPaths = ["src"]
